@@ -191,7 +191,8 @@ class AuthStore:
             raise AuthError(400, "邮箱格式不正确")
         # Exact domain match: "x@evil-bjut.edu.cn" and "x@bjut.edu.cn.evil.com" are rejected.
         if match.group(1) not in self.allowed_domains:
-            raise AuthError(400, "只支持以下邮箱注册：" + "、".join(self.allowed_domains))
+            # Only the school domains are advertised; any extra domain in the setting still works.
+            raise AuthError(400, "请使用北京工业大学邮箱注册：@emails.bjut.edu.cn 或 @bjut.edu.cn")
         return normalized
 
     def issue_code(self, email: str, ip: str) -> tuple[str, str]:
