@@ -277,6 +277,10 @@ $env:PYTHONPATH = "src"
 
 Enter `quit` or `exit` to stop. `RAG_MAX_CHAT_HISTORY_MESSAGES` limits the amount of conversation context sent on each turn. Exact class queries are instructed to search both `class_no` and `target_classes`; teacher queries match the full name exactly (so 孙艳 does not match 孙艳华), duplicate rows from combined classes are grouped, and period values use the database's canonical `1-2节` form.
 
+## Deployment
+
+`deploy/` holds everything needed to run the service on an Ubuntu 24.04 server behind Caddy with automatic HTTPS: a bundle builder (`make_bundle.py`, code plus timetable data, never `.env`), an idempotent `install.sh`, the systemd unit, the Caddyfile, a server settings template, pinned Linux dependencies, and a daily SQLite backup. Step-by-step instructions (in Chinese) are in [deploy/DEPLOY.md](deploy/DEPLOY.md).
+
 ## Security and Responsible Use
 
 - Never store university usernames or passwords in source code or commit them to Git.
